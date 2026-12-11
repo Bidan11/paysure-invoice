@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PaySure Invoice — exact-amount invoices on Aevum</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 44rem; padding: 0 1rem; }
+  section { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  label { display: block; margin: 0.5rem 0 0.25rem; font-size: 0.9rem; }
+  input { width: 100%; padding: 0.4rem; box-sizing: border-box; }
+  button { margin-top: 0.75rem; padding: 0.5rem 1rem; cursor: pointer; }
+  .warn { color: #b00020; font-weight: 600; }
+  .ok { color: #0a7d2c; }
+  pre { background: #f6f6f6; padding: 0.75rem; overflow-x: auto; white-space: pre-wrap; }
+</style>
+<script type="importmap">
+{ "imports": { "viem": "https://esm.sh/viem@2.57.12" } }
+</script>
+</head>
+<body>
+<h1>PaySure Invoice</h1>
+<p>On-chain invoices in tUSD8 on Aevum Testnet. The amount and payee are fixed on-chain at
+creation — a payment always moves exactly the invoice amount, exactly once.</p>
+<button id="connect">Connect wallet</button>
+<span id="account"></span>
+
+<section>
+  <h2>1 · Register your payee name (Confirmation of Payee)</h2>
+  <label>Display name customers will see <input id="reg-name" placeholder="Alice Freelance" /></label>
+  <button id="register">Register name</button>
+  <p id="reg-status"></p>
+</section>
+
+<section>
+  <h2>2 · Create an invoice</h2>
+  <label>Amount (tUSD8) <input id="inv-amount" type="number" step="0.000001" placeholder="25.5" /></label>
+  <label>Designated payer (optional — empty = anyone) <input id="inv-payer" placeholder="0x…" /></label>
+  <label>Due in hours (0 = no deadline) <input id="inv-due" type="number" value="0" /></label>
+  <label>Memo <input id="inv-memo" placeholder="Logo design" /></label>
+  <button id="create">Create invoice</button>
+  <pre id="create-out"></pre>
+</section>
+
+<section>
+  <h2>3 · Pay an invoice</h2>
+  <label>Invoice id <input id="pay-id" placeholder="0x…" /></label>
+  <button id="load">Load invoice</button>
+  <pre id="pay-info"></pre>
+  <button id="pay-standard">Pay (standard: approve + pay)</button>
+  <button id="pay-gasless">Pay gasless (sign only)</button>
+  <pre id="pay-out"></pre>
+</section>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

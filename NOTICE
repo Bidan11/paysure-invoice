@@ -1,0 +1,5 @@
+PaySure Invoice — built for the Aevum Builder Challenge #1 (QDay).
+Starter-kit credit: built using the Aevum starter kit
+(https://aevum-starter-kit.vercel.app/docs). All application code in this
+repository is original work by Bidan Devnath for this challenge.
+Testnet-only: no real funds, no mainnet keys. Never commit .env or keystores.

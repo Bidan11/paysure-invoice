@@ -1,0 +1,9 @@
+{
+  "name": "@paysure/shared",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": { ".": "./paysure.ts" },
+  "dependencies": { "viem": "2.57.12" }
+}
